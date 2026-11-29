@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --font-serif: var(--font-instrument-serif);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --color-night: #1b1b1a;
+  --color-day: #ece9e2;
+  --animate-rise: rise 800ms cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  --animate-cut: cut 1100ms cubic-bezier(0.7, 0, 0.1, 1) 150ms both;
+  --animate-march: march 900ms linear infinite;
+  --animate-reveal: rise linear both;
+  --animate-breathe: breathe 5s ease-in-out infinite alternate;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      filter: blur(4px);
+      translate: 0 10px;
+    }
+  }
+  @keyframes cut {
+    from {
+      translate: 0 -14.1px;
+    }
+  }
+  @keyframes breathe {
+    from {
+      translate: 0 -14.1px;
+    }
+  }
+  @keyframes march {
+    to {
+      stroke-dashoffset: -10;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+:root {
+  --paper: #1b1b1a;
+  --ink: #ece9e2;
+  --muted: #8d8a84;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --paper: #fbf9f4;
+    --ink: #141413;
+    --muted: #77736b;
+    color-scheme: light;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
