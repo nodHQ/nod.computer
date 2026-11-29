@@ -24,6 +24,7 @@ bun run build
 ```
 
 `bun run check` runs ESLint and TypeScript.
+Husky installs a pre-commit hook during `bun install` that runs `bun run check`.
 CI runs the same commands on every push and pull request.
 
 ## Copy and design

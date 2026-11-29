@@ -1,0 +1,2 @@
+# Lint and typecheck before every commit.
+bun run check
