@@ -1,13 +1,10 @@
 import { Mark } from "@/components/brand/mark";
 import { Section } from "@/components/ui/section";
-import { labProducts } from "@/content/products";
 import { site } from "@/content/links";
 import { reveal, rule } from "@/lib/styles";
 import { BentoCell } from "./bento-cell";
 
 export function Bento() {
-  const lab = labProducts[0];
-
   return (
     <Section label="About nod">
       <div className={`grid border ${rule} lg:grid-cols-3 lg:grid-rows-2 ${reveal}`}>
@@ -29,14 +26,9 @@ export function Bento() {
           <p className="font-mono text-sm leading-relaxed">Most of it is open source.</p>
         </BentoCell>
 
-        {lab && (
-          <BentoCell index={3} title="In the lab" action={lab.url ? "Follow along" : "Soon"} href={lab.url}>
-            <div className="space-y-2">
-              <p className="font-mono text-2xl">{lab.name}</p>
-              <p className="font-mono text-sm leading-relaxed text-muted">{lab.line}</p>
-            </div>
-          </BentoCell>
-        )}
+        <BentoCell index={3} title="Still tinkering">
+          <p className="font-mono text-sm leading-relaxed">There&rsquo;s more on the workbench.</p>
+        </BentoCell>
       </div>
     </Section>
   );
